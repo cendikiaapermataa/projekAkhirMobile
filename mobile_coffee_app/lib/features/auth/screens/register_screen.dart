@@ -55,16 +55,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
     try {
       // 2. Kirim data ke API Backend
       // Endpoint: http://IP_LAPTOP:3000/api/register
-      final response = await http.post(
-        Uri.parse('${ApiConfig.baseUrl}/register'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          "nama": _namaController.text,
-          "email": _emailController.text,
-          "password": _passwordController.text,
-          "role": "pelanggan", // Sesuai default di authController.js
-        }),
-      );
+      final response = await http
+          .post(
+            Uri.parse('${ApiConfig.baseUrl}/register'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              "nama": _namaController.text,
+              "email": _emailController.text,
+              "password": _passwordController.text,
+              "role": "pelanggan", // Sesuai default di authController.js
+            }),
+          )
+          .timeout(const Duration(seconds: 10));
 
       final responseData = jsonDecode(response.body);
 
